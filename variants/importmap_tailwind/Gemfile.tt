@@ -90,4 +90,6 @@ group :development do
   gem "amazing_print"
   gem "letter_opener_web", "~> 3.0"
   gem "rails-erd"
+
+  gem "ruby-lsp-rspec", require: false
 end
