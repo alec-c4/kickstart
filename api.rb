@@ -7,37 +7,14 @@
 REPO_LINK = "https://github.com/alec-c4/kickstart.git"
 AVAILABLE_TEMPLATE_NAMES = %w[api importmap_tailwind esbuild_tailwind vite_tailwind inertia_svelte inertia_react inertia_vue].freeze
 TEMPLATE_NAME = "api"
-RAILS_REQUIREMENT = ">= 8.1.0"
-
-TEMPLATE_METADATA = {
-  name: "api",
-  description: "Rails API-only application with essential setup",
-  features: %w[postgresql devcontainer rspec rubocop uuid i18n kamal solid_queue solid_cache solid_cable],
-  rails_version: RAILS_REQUIREMENT
-}.freeze
-
-#==============================================================================
-# SHARED CODE - Embedded functions
-#==============================================================================
 
 require "rails/all"
 
-def assert_minimum_rails_version
-  requirement = Gem::Requirement.new(RAILS_REQUIREMENT)
-  rails_version = Gem::Version.new(Rails::VERSION::STRING)
-  return if requirement.satisfied_by?(rails_version)
+#==============================================================================
+# BOOTSTRAP - Fetch the template repo, then load shared code from it
+#==============================================================================
 
-  prompt = "This template requires Rails #{RAILS_REQUIREMENT}. " \
-           "You are using #{rails_version}. Continue anyway?"
-  exit 1 if no?(prompt)
-end
-
-def gemfile_requirement(name)
-  @original_gemfile ||= IO.read("Gemfile")
-  req = @original_gemfile[/gem\s+['"]#{name}['"]\s*(,[><~= \t\d.\w'"]*)?.*$/, 1]
-  req && req.tr("'", %(")).strip.sub(/^,\s*"/, ', "')
-end
-
+# __FILE__-bound, so it stays here (everything else lives in src/shared/bootstrap.rb).
 def add_template_repository_to_source_path
   if __FILE__.match?(%r{\Ahttps?://})
     require "tmpdir"
@@ -55,58 +32,28 @@ def add_template_repository_to_source_path
       Dir.chdir(tempdir) { git checkout: branch }
     end
   else
-    # For local files, add the template root directory
-    template_root = File.dirname(__FILE__)
-    source_paths.unshift(template_root)
+    source_paths.unshift(File.dirname(__FILE__))
   end
 end
 
-def set_variant_source_path(variant_name = nil)
-  template_root = if __FILE__.match?(%r{\Ahttps?://})
-    source_paths.first
-  else
-    File.dirname(__FILE__)
-  end
-
-  if variant_name
-    variant_path = File.join(template_root, "variants", variant_name)
-    source_paths.unshift(variant_path) if File.directory?(variant_path)
-  end
-
-  shared_path = File.join(template_root, "variants", "shared")
-  source_paths.unshift(shared_path) if File.directory?(shared_path)
-end
-
-def show_post_install_message
-  say "\n
-  #########################################################################################
-
-  Rails application '#{app_name}' created successfully!
-
-  Next steps:
-  $ cd #{app_name}
-  $ bundle install
-  $ rails db:create db:migrate
-  $ rails parallel:create  # Creates parallel test databases (ignore 'already exists' message)
-  $ bin/dev
-
-  #########################################################################################
-
-  💡 AI-Powered Development Tip:
-  To enable full Rails-aware features for AI assistants, install Rails MCP server:
-  $ gem install rails-mcp-server
-
-  #########################################################################################
-", :green
-end
+add_template_repository_to_source_path
+apply "src/shared/bootstrap.rb" # RAILS/RUBY_REQUIREMENT, asserts, gemfile_requirement, variant paths, post-install
 
 #==============================================================================
 # TEMPLATE LOGIC - Template-specific configuration and workflow
 #==============================================================================
 
+assert_minimum_ruby_version
 assert_minimum_rails_version
-add_template_repository_to_source_path
 set_variant_source_path(TEMPLATE_NAME)
+
+TEMPLATE_METADATA = {
+  name: TEMPLATE_NAME,
+  description: "Rails API-only application with essential setup",
+  features: %w[postgresql devcontainer rspec rubocop uuid i18n kamal solid_queue solid_cache solid_cable],
+  rails_version: RAILS_REQUIREMENT,
+  ruby_version: RUBY_REQUIREMENT
+}.freeze
 
 apply "src/shared/general.rb"
 apply "src/shared/packages.rb"

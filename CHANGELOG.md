@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `RUBY_REQUIREMENT` (`>= 3.2.0`) declared alongside `RAILS_REQUIREMENT`, enforced by a new `assert_minimum_ruby_version` check; exposed as `TEMPLATE_METADATA[:ruby_version]`
+
+### Changed
+
+- Extracted the per-entrypoint "SHARED CODE" block (version requirements, `assert_minimum_*`, `gemfile_requirement`, `set_variant_source_path`, `show_post_install_message`) into `src/shared/bootstrap.rb`, loaded via `apply` — one source of truth instead of seven copies that had drifted apart. Each entrypoint keeps only `add_template_repository_to_source_path` (it is `__FILE__`-bound)
+
 ## [1.7.1] - 2026-05-30
 
 ### Added
