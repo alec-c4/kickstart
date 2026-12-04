@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [master]
+    branches: ["**"]
   pull_request:
 
 permissions:
@@ -20,6 +20,8 @@ jobs:
         run: |
           find . -maxdepth 1 -name '*.rb' -print0 | xargs -0 -n1 ruby -c
           find src -name '*.rb' -print0 | xargs -0 -n1 ruby -c
+      - name: Check application instructions for every template
+        run: ruby test/agents_test.rb
       - name: Check installer syntax
         run: bash -n install.sh
       - name: Check workflow and Dependabot YAML
