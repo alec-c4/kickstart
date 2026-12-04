@@ -86,6 +86,14 @@ gem install rails-mcp-server
 
 This enables your AI agent to understand your Rails routes, models, and database schema directly.
 
+Every template generates a root `AGENTS.md` with development, testing and commit
+instructions tailored to its installed stack: API-only, Hotwire with the selected
+asset pipeline, or Inertia with React, Vue or Svelte. Shared guidance covers
+ActiveInteraction, persistence, configuration, uploads, encryption and background
+jobs. Frontend guidance includes accessibility, localization and the appropriate
+build and type-check commands. Keep this file current as the application evolves;
+it does not install or configure additional assistant integrations.
+
 ## Usage
 
 See [Quick Reference](#quick-reference---create-new-app) above for creating new applications.
@@ -251,6 +259,18 @@ Rails API-only application for backend services.
 - Solid Queue, Cache, Cable
 
 ## Local Development Usage
+
+To verify `AGENTS.md` generation for every template without installing Rails,
+frontend dependencies or databases, run:
+
+```bash
+mise exec -- ruby test/agents_test.rb
+```
+
+This check uses Ruby's standard library and temporary directories. It exercises
+the shared source-path setup and documentation stage, verifies the stack-specific
+instructions and checks that every entrypoint includes that stage. It does not
+test a complete `rails new` installation.
 
 If you have cloned this repository locally, you can use the templates with local file paths:
 

@@ -1,0 +1,126 @@
+<% inertia = TEMPLATE_NAME.start_with?("inertia_") -%>
+<% classic = !inertia && TEMPLATE_NAME != "api" -%>
+# Project instructions
+
+This application was created with Kickstart's `<%= TEMPLATE_NAME %>` template. Keep these instructions aligned with the application's dependencies, configuration and verification commands as it evolves.
+
+# Development workflow
+
+- Before changing code, read the relevant implementation, specs, `Gemfile`, `mise.toml` and `lefthook.yml`<%= TEMPLATE_NAME != "api" && TEMPLATE_NAME != "importmap_tailwind" ? ", plus `package.json` and frontend configuration" : "" %>. Use documentation matching the installed library versions.
+- State assumptions, keep changes within the requested scope and preserve existing user changes. Ask when requirements are ambiguous or a change would add a dependency or alter a public API, schema or persisted format.
+- Run the suite as a baseline before behavioral changes. Report pre-existing failures separately; do not fix unrelated failures or weaken existing tests to get green.
+- Use short red-green-refactor cycles for application-owned behavior: reproduce one missing behavior with a failing test, implement the minimum change, then refactor while green. Configuration, documentation, visual styling and generated code do not require new behavioral tests unless they change a testable requirement.
+- Prefer the simplest implementation using the installed stack. Do not introduce parallel architectures or libraries for capabilities already provided by the project.
+
+# Application architecture
+
+- Implement business operations as ActiveInteraction interactors in `app/interactions`, inheriting from `ApplicationInteraction`. Introduce that application base class when the first interactor needs it. Invoke interactors with `.run`, `.run!` or `compose`; handle invalid outcomes at the caller.
+- Keep controllers focused on the HTTP boundary: authorize access, accept permitted parameters, invoke application behavior and render or redirect. Do not introduce service objects in `app/services`; migrate an existing service to an interactor when the requested change modifies its business behavior.
+- Keep persistence rules in Active Record models and enforce data integrity with appropriate database constraints and transactions. Use PostgreSQL UUID conventions already configured by the project; avoid N+1 queries by loading required associations explicitly.
+- Use Anyway Config classes under `config/settings` for application configuration. Read secrets from environment variables or the project's secret store; never commit keys or expose them in logs or responses.
+- Use Shrine uploaders in `app/uploaders` for uploads and validate file type and size. Use its configured test storage in specs. Keep Lockbox encryption and Blind Index query behavior intact when changing protected attributes; never expose plaintext or encryption keys.
+- Use Pagy for pagination and the configured Solid Queue, Solid Cache and Solid Cable integrations for background work, caching and real-time delivery. Design jobs that may be retried to avoid duplicate side effects.
+<% if inertia || TEMPLATE_NAME == "api" -%>
+- Define response data through OjSerializers in `app/serializers`, inheriting from `ApplicationSerializer`. Explicitly select exposed fields; serializers must not perform business operations or leak sensitive attributes.
+<% else -%>
+- Render HTML with Rails views and ViewComponent. Use the installed Jbuilder templates when a JSON response is required; keep business operations out of views and helpers.
+<% end -%>
+<% if TEMPLATE_NAME == "api" -%>
+
+# API boundaries
+
+- Keep this application API-only. Define routes and JSON contracts in Rails; do not add browser pages, asset pipelines or frontend dependencies without an explicit requirement.
+- Enforce authentication, authorization and permitted parameters at the HTTP boundary. Return intentional HTTP statuses and stable machine-readable error codes alongside human-readable messages; preserve existing response contracts.
+- Configure rack-cors only for the origins, methods and headers clients actually require. CORS does not replace authentication or authorization.
+- Localize human-readable responses through Rails I18n in `config/locales`; keep machine-readable keys and error codes stable across locales.
+<% elsif inertia -%>
+
+# Frontend architecture
+
+- Build pages in `app/frontend/pages` and layouts in `app/frontend/layouts` using Inertia.js, TypeScript, Vite and Tailwind CSS. Rails owns routes, authorization and validation; use the installed Inertia adapter's links and form helpers for navigation and submissions rather than adding a client-side router or duplicating server data fetching.
+- Follow the [Inertia Rails validation flow](https://inertia-rails.dev/guide/validation) for the installed version: surface server validation errors through Inertia form errors and redirects. Keep client-side checks as usability enhancements, with server validation authoritative.
+- Keep props minimal and serializable. Use `types_from_serializers` to derive frontend types from serializers; regenerate types through the configured tooling rather than editing generated declarations.
+- Reuse existing components under `app/frontend/lib/components` and the project's Tailwind styles and theme tokens. Inspect installed components before introducing a UI library; do not assume shadcn is installed.
+<% case TEMPLATE_NAME -%>
+<% when "inertia_react" -%>
+- Use React function components and typed props. Follow the Rules of Hooks, keep rendering pure and derive values during render; reserve effects for synchronization with external systems and clean them up. Follow the [React effect guidance](https://react.dev/learn/you-might-not-need-an-effect).
+<% when "inertia_vue" -%>
+- Use Vue 3 Composition API with `<script setup lang="ts">`, typed props and emits. Use `computed` for derived state and watchers for side effects; do not mutate props. Keep [computed getters free of side effects](https://vuejs.org/guide/essentials/computed.html#best-practices).
+<% when "inertia_svelte" -%>
+- Use Svelte 5 runes with typed `$props`, `$state` and `$derived`. Reserve `$effect` for external side effects with cleanup; prefer derived state over synchronizing state through effects. Follow the [Svelte effect guidance](https://svelte.dev/docs/svelte/$effect).
+<% end -%>
+- Keep frontend translation sources in `config/locales/frontend`; regenerate `app/frontend/locales` with `bundle exec rake inertia_i18n:convert` through InertiaI18n when translations change. Use the existing frontend i18n helpers; do not hand-edit generated locale JSON. Keep backend translations in Rails I18n.
+- Keep Inertia as the navigation model; do not introduce Turbo or Stimulus into these pages.
+<% else -%>
+
+# Frontend architecture
+
+- Build server-rendered ERB views and ViewComponent components under `app/components`; use Lookbook previews for reusable components. Keep Ruby business behavior out of ERB and JavaScript.
+- Use Turbo Drive, Frames and Streams for navigation and partial updates, and small Stimulus controllers for browser interactions. Use Stimulus lifecycle callbacks and clean up external resources on disconnect so Turbo navigation does not duplicate listeners or timers.
+<% case TEMPLATE_NAME -%>
+<% when "esbuild_tailwind" -%>
+- Use the existing ESBuild pipeline through jsbundling-rails for `app/javascript` and cssbundling-rails for Tailwind styles. Keep bundling changes in the existing package scripts and configuration.
+<% when "importmap_tailwind" -%>
+- Use importmap-rails pins in `config/importmap.rb` and controllers in `app/javascript/controllers`. Tailwind is built through tailwindcss-rails; this template does not require a Node package manager or JavaScript bundler.
+<% when "vite_tailwind" -%>
+- Use vite_rails with TypeScript entrypoints in `app/frontend/entrypoints` and Stimulus controllers in `app/frontend/controllers`. Tailwind CSS v4 uses `@tailwindcss/vite` and CSS configuration in `app/frontend/entrypoints/application.css`; preserve the `@source` paths for Rails views, components and helpers.
+<% end -%>
+- Keep user-facing strings in Rails I18n under `config/locales`. Use translation interpolation and pluralization, and locale-aware date, number and currency helpers.
+<% end -%>
+<% unless TEMPLATE_NAME == "api" -%>
+
+# Accessibility and localization
+
+- Use semantic HTML and native controls with accessible names, associated labels, keyboard operation and visible focus. Preserve contrast, respect reduced motion and system text size, and do not communicate meaning through color alone.
+- Keep user-facing strings in the existing translation system. Avoid sentence concatenation; use interpolation and pluralization. Format dates, numbers and currencies for the active locale and allow text expansion and RTL layouts.
+- Verify visual styling and component choices through code review and visual inspection. Add automated accessibility, localization or layout checks when they protect an explicit requirement or reproduce a defect.
+<% end -%>
+
+# Testing scope
+
+Apply the [Rails testing guide](https://guides.rubyonrails.org/testing.html) through the project's RSpec suite. Choose the cheapest test level that proves a meaningful requirement; add another level only when it protects a different failure mode.
+
+- Add tests for concrete business rules, data integrity, access boundaries and meaningful user outcomes. Name tests by their observable result and condition. Do not test library internals, generated code or trivial passthroughs.
+- Model and interactor specs cover application-owned rules, calculations, state transitions and side effects. Include invalid input, empty and boundary values, and dependency failures when they affect the outcome.
+- Request specs cover authentication, authorization, accepted parameters, persisted results, response contracts and failure responses through the real HTTP boundary<%= inertia ? ", including Inertia page components and props" : "" %>.
+- Mailer and job specs cover application-specific recipients, content, scheduling and failure handling when required by the feature.
+<% if classic -%>
+- Component specs cover meaningful ViewComponent rendering behavior; use the existing RSpec, Capybara and ViewComponent helpers. Better HTML and ERB Lint cover markup checks.
+<% end -%>
+<% unless TEMPLATE_NAME == "api" -%>
+- E2E specs in `spec/e2e` use the installed e2e gem and Playwright integration for critical complete user journeys. Include browser-dependent JavaScript interactions within those journeys and assert user-visible results through accessible controls and observable state. Navigation, locale and theme checks belong here when they protect a required journey or reproduce a defect.
+<% end -%>
+- Keep tests deterministic and offline: use fixed clocks and seeds, isolate test data with FactoryBot and stub only external boundaries such as network calls, clock, filesystem and third-party services. Never mock the behavior under test.
+- Preserve existing tests and expectations. Before committing, run affected specs, the full suite and relevant static checks; report actual results and anything not verified. Never bypass required hooks or claim blocked checks passed.
+
+# Verification commands
+
+- Use the mise-managed Ruby<%= TEMPLATE_NAME != "api" && TEMPLATE_NAME != "importmap_tailwind" ? " and Node" : "" %> configured in `mise.toml`, with the versions resolved for this project. Run commands through `mise exec --` when the shell is not activated; do not fall back to the system runtime to make a check pass.
+- Single spec: `bundle exec rspec spec/requests/health_spec.rb`; select one example with `:<line>` or `--example`.
+- Full suite: `bundle exec rspec`. Parallel suite: `mise run test` (prepare isolated test databases first).
+- Ruby lint: `bundle exec rubocop`. Apply formatting corrections only within the task's scope; `mise run lint` also performs automatic corrections and translation normalization.
+- Translation checks: `bundle exec rspec spec/i18n_spec.rb`<%= inertia ? " and the specs generated by `inertia_i18n:test` (locate their paths in `spec` before running them)" : "" %>.
+- Rails loading check: `bundle exec rails zeitwerk:check`. Security analysis: `bundle exec brakeman --no-pager`.
+<% if classic -%>
+- ERB lint: `bundle exec erb_lint --lint-all`. Better HTML checks: `bundle exec rspec spec/better_html_spec.rb`.
+<% end -%>
+<% if inertia -%>
+- Frontend type checks: `yarn check`. Inspect the installed script and TypeScript configuration; keep incidental compiler output out of commits without discarding tracked project files.
+- Frontend build: `yarn vite build`; test assets: `yarn vite build --mode=test`.
+<% elsif TEMPLATE_NAME == "vite_tailwind" -%>
+- Frontend build: `yarn vite build`; test assets: `yarn vite build --mode=test`. No dedicated frontend type-check script is configured by this template; inspect `package.json` before assuming one exists. A successful Vite build does not prove TypeScript type safety.
+<% elsif TEMPLATE_NAME == "esbuild_tailwind" -%>
+- Frontend builds: `yarn build` and `yarn build:css`. No dedicated frontend type-check script is configured by this template; inspect `package.json` before assuming one exists.
+<% elsif TEMPLATE_NAME == "importmap_tailwind" -%>
+- CSS build: `bundle exec rails tailwindcss:build`. JavaScript is served through Import Maps; no separate bundler build or TypeScript check is configured.
+<% else -%>
+- This API template has no frontend build or frontend type check. Verify application loading and behavior with the Rails checks and request specs above.
+<% end -%>
+
+# Commit policy
+
+- Use GitHub Flow with task branches from the repository's default branch, unless the project or user specifies another workflow. Never commit directly to the default branch.
+- Commit completed features together with their tests and documentation. Keep independent changes in separate commits and include existing user changes only when explicitly asked.
+- Use Conventional Commits: `type(scope): summary`, imperative, lowercase, no trailing period, at most 72 characters.
+- Add a `Signed-off-by` trailer using the actual commit author's name and email. Use `git commit --signoff` when the configured committer matches the author; otherwise supply the author's trailer explicitly. Preserve GPG signing and required hooks.
+- Squash or rewrite history, merge, push, publish, deploy or open a pull request only when explicitly requested. Do not modify production data or call paid external services as part of local verification.
