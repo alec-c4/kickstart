@@ -1,17 +1,18 @@
+---
 en:
   language:
-    label: "Language"
-    toggle: "Toggle language"
-    english: "English"
-    russian: "Русский"
-  theme:
-    label: "Theme"
-    toggle: "Toggle theme"
-    light: "Light"
-    dark: "Dark"
-    system: "System"
+    english: English
+    label: Language
+    russian: Русский
+    toggle: Toggle language
   navigation:
-    home: "Home"
-    about: "About"
-    terms: "Terms of Service"
-    privacy: "Privacy Policy"
+    about: About
+    home: Home
+    privacy: Privacy Policy
+    terms: Terms of Service
+  theme:
+    dark: Dark
+    label: Theme
+    light: Light
+    system: System
+    toggle: Toggle theme
