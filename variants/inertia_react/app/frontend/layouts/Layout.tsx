@@ -6,9 +6,9 @@ import ThemeToggle from '@/lib/components/ThemeToggle';
 import { syncLocaleFromProps } from '@/lib/i18n';
 import '@/lib/i18n';
 
-interface SharedProps {
+type SharedProps = {
   locale?: string;
-}
+};
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const { props } = usePage<SharedProps>();
