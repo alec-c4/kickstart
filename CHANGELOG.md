@@ -38,6 +38,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed `esbuild_tailwind` apps generated on machines with Bun installed: cssbundling-rails added Tailwind with Bun, leaving `bun.lock`, a `bunx` build script and a stale `yarn.lock`; the template now switches them back to Yarn
 - Fixed hard-coded English on the landing, static and error pages of `importmap_tailwind`, `esbuild_tailwind` and `vite_tailwind`: their text now comes from `config/locales/en.yml` and `ru.yml`
 - Fixed every `git push` failing in `importmap_tailwind` apps: the pre-push hook ran `yarn npm audit` in an app without `package.json`
+- Fixed `mise test` failing in Vite and Inertia apps: every `parallel_rspec` process started its own Vite build and Vite refused the concurrent ones; the task now builds the test assets once first
 - Repository template scripts pass RuboCop
 
 ## [1.7.1] - 2026-05-30
