@@ -4,7 +4,7 @@ import { usePage } from '@inertiajs/vue3';
 import Flash from '@/lib/components/Flash.vue';
 import LanguageSwitcher from '@/lib/components/LanguageSwitcher.vue';
 import ThemeToggle from '@/lib/components/ThemeToggle.vue';
-import { syncLocaleFromProps, i18n } from '@/lib/i18n';
+import { syncLocaleFromProps } from '@/lib/i18n';
 
 const page = usePage();
 
