@@ -369,7 +369,7 @@ rails dev:errors
 
 ### Dependabot Auto-Merge
 
-Generated apps ship `.github/dependabot.yml` (weekly Bundler, npm where used, and GitHub Actions updates) and `.github/workflows/dependabot-automerge.yml`, which enables GitHub's native auto-merge for Dependabot patch and minor updates. Major updates are left for review. The template also adds a `CI` job to `.github/workflows/ci.yml` that succeeds only when every other CI job succeeds.
+Generated apps ship `.github/dependabot.yml` (weekly Bundler, npm where used, and GitHub Actions updates) and `.github/workflows/dependabot-automerge.yml`, which enables GitHub's native auto-merge for Dependabot patch and minor updates. Major updates are left for review. The template also adds a `test` job that runs RSpec, including the Playwright e2e specs, against PostgreSQL, and a `CI` job that succeeds only when every other CI job succeeds.
 
 After pushing the app to GitHub, configure the repository so updates merge only after CI passes:
 
