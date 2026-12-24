@@ -27,14 +27,30 @@ jobs:
       - name: Check workflow and Dependabot YAML
         run: ruby -ryaml -e 'ARGV.each { |path| YAML.parse_file(path) }' .github/dependabot.yml .github/workflows/*.yml
 
+  lint:
+    name: RuboCop
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        with:
+          ruby-version: ruby
+          bundler-cache: true
+      - name: Lint template scripts
+        run: bundle exec rubocop
+
   ci:
     name: CI
     if: always()
-    needs: [validate]
+    needs: [validate, lint]
     runs-on: ubuntu-latest
     steps:
       - name: Require the existing CI jobs to succeed
         env:
           VALIDATE_RESULT: ${{ needs.validate.result }}
+          LINT_RESULT: ${{ needs.lint.result }}
         run: |
           test "$VALIDATE_RESULT" = success
+          test "$LINT_RESULT" = success
