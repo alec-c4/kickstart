@@ -27,7 +27,12 @@ run = [
 
 [tasks.test]
 description = "Run tests in parallel (fast)"
-run = ["bundle exec parallel_rspec spec/"]
+# Build the test assets once: each parallel process would otherwise start its own Vite build,
+# and Vite refuses to run a second build of the same project at the same time.
+run = [
+  "RAILS_ENV=test bin/vite build",
+  "bundle exec parallel_rspec spec/",
+]
 
 [tasks."test:serial"]
 description = "Run tests serially (for debugging)"
