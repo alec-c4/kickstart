@@ -54,9 +54,9 @@
 
 <script setup lang="ts">
 import { ref, computed } from "vue";
-import { useI18n } from "vue-i18n";
+import { useTranslation } from "i18next-vue";
 import { router } from "@inertiajs/vue3";
-import { setLocale, getLocale, type Locale } from "@/lib/i18n";
+import { setLocale, type Locale } from "@/lib/i18n";
 
 interface Props {
   withBorder?: boolean;
@@ -66,9 +66,9 @@ withDefaults(defineProps<Props>(), {
   withBorder: false,
 });
 
-const { t } = useI18n();
+const { t, i18next } = useTranslation();
 const isOpen = ref(false);
-const currentLocale = computed(() => getLocale());
+const currentLocale = computed(() => i18next.language as Locale);
 
 const languages = [
   { code: "en" as Locale, name: "English" },
