@@ -367,6 +367,17 @@ bin/dev
 rails dev:errors
 ```
 
+### Dependabot Auto-Merge
+
+Generated apps ship `.github/dependabot.yml` (weekly Bundler, npm where used, and GitHub Actions updates) and `.github/workflows/dependabot-automerge.yml`, which enables GitHub's native auto-merge for Dependabot patch and minor updates. Major updates are left for review. The template also adds a `CI` job to `.github/workflows/ci.yml` that succeeds only when every other CI job succeeds.
+
+After pushing the app to GitHub, configure the repository so updates merge only after CI passes:
+
+1. **Settings → General → Pull Requests:** enable **Allow auto-merge** and **Allow rebase merging**.
+2. **Settings → Rules → Rulesets:** add a ruleset for the default branch with **Require status checks to pass** and the `CI` check. Leave **Require branches to be up to date before merging** off: Dependabot rebases its pull requests only on conflicts, so with that rule enabled they wait indefinitely.
+
+Without the required `CI` check, `gh pr merge --auto` merges immediately, without waiting for CI. Merges made by the workflow use `GITHUB_TOKEN`, so they do not start `push` workflows on the default branch.
+
 ## TODO
 
 Add new templates
