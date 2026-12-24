@@ -4,6 +4,8 @@ copy_file ".editorconfig", force: true
 template "README.md", force: true
 copy_file ".gitignore", force: true
 copy_file "mise.toml", force: true
+# Match the Ruby that Rails wrote to .ruby-version (and CI reads), which mise does not read by default.
+gsub_file "mise.toml", 'ruby = "latest"', %(ruby = "#{RUBY_VERSION}")
 # mise refuses to load a config file it has not seen before; this one was just written by the template.
 system("mise trust --quiet mise.toml") if system("command -v mise > /dev/null")
 copy_file "lefthook.yml", force: true

@@ -1,6 +1,6 @@
 [tools]
 ruby = "latest"
-node = "latest"
+node = "lts"
 
 [env]
 COREPACK_ENABLE_STRICT = "0"
