@@ -29,9 +29,10 @@ gem "shrine", "~> 3.0"
 gem "aws-sdk-s3"
 
 ### Image processing
-gem "image_processing", "~> 1.2"
+gem "image_processing", "~> 2.3"
+gem "ruby-vips"
 gem "fastimage"
-gem "marcel", "~> 1.0", ">= 1.0.2"
+gem "marcel"
 
 ### Code structure
 gem "anyway_config", "~> 2.0"
@@ -63,8 +64,7 @@ group :development, :test do
   gem "parallel_tests"
   gem "ffaker"
   gem "factory_bot_rails"
-  gem "shoulda-context", "~> 3.0.0.rc1"
-  gem "shoulda-matchers", "~> 6.5.0"
+  gem "shoulda-matchers"
 end
 
 group :development do
