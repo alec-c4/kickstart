@@ -42,7 +42,7 @@ gem "aws-sdk-s3"
 
 ### Image processing
 gem "image_processing", "~> 2.3"
-gem "ruby-vips"
+gem "ruby-vips", require: false
 gem "fastimage"
 gem "marcel"
 
