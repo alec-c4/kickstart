@@ -1,3 +1,25 @@
+AllCops:
+  TargetRubyVersion: 3.2
+  SuggestExtensions: false
+  Exclude:
+    # Copied into generated apps and linted there by each app's own config.
+    - variants/**/*
+
 Style/StringLiterals:
   Enabled: true
   EnforcedStyle: double_quotes
+
+# Templates are linear Rails generator scripts: after_bundle blocks and the
+# bootstrap helpers read top to bottom and are not split further.
+Metrics/BlockLength:
+  Exclude:
+    - "*.rb"
+
+Metrics/MethodLength:
+  Max: 16
+
+Metrics/AbcSize:
+  Max: 18
+
+Metrics/CyclomaticComplexity:
+  Max: 8

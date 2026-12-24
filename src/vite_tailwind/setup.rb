@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "json"
 
 # yarn set version stable creates package.json without "type": "module".
@@ -7,7 +9,7 @@ if File.exist?("package.json")
   pkg = JSON.parse(File.read("package.json"))
   unless pkg["type"] == "module"
     pkg["type"] = "module"
-    File.write("package.json", JSON.pretty_generate(pkg) + "\n")
+    File.write("package.json", "#{JSON.pretty_generate(pkg)}\n")
   end
 end
 

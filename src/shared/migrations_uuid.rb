@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 return unless options[:database] == "postgresql"
 
 generate "migration EnableUuidPsqlExtension"

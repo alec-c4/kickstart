@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 initializer "view_component.rb", <<-CODE
   Rails.application.config.view_component.previews.paths << Rails.root.join("spec/components/previews").to_s
   Rails.application.config.view_component.default_preview_layout = "component_preview"

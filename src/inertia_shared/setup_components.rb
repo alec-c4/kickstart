@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # Setup i18n for Inertia frontend based on framework
 framework = case TEMPLATE_NAME
             when "inertia_react" then "react"

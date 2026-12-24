@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 initializer "pagy.rb", <<~'RUBY'
   # frozen_string_literal: true
 

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 return if ARGV.include?("--skip-git")
 
 after_bundle do

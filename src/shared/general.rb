@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 copy_file ".editorconfig", force: true
 template "README.md", force: true
 copy_file ".gitignore", force: true

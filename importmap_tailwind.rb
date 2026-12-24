@@ -5,7 +5,9 @@
 #==============================================================================
 
 REPO_LINK = "https://github.com/alec-c4/kickstart.git"
-AVAILABLE_TEMPLATE_NAMES = %w[api importmap_tailwind esbuild_tailwind vite_tailwind inertia_svelte inertia_react inertia_vue].freeze
+AVAILABLE_TEMPLATE_NAMES = %w[
+  api importmap_tailwind esbuild_tailwind vite_tailwind inertia_svelte inertia_react inertia_vue
+].freeze
 TEMPLATE_NAME = "importmap_tailwind"
 
 require "rails/all"
@@ -27,7 +29,7 @@ def add_template_repository_to_source_path
     ].map(&:shellescape).join(" ")
 
     # Check for specific branch in URL path (e.g., /kickstart/branch_name/template.rb)
-    template_pattern = "(?:#{AVAILABLE_TEMPLATE_NAMES.join("|")})"
+    template_pattern = "(?:#{AVAILABLE_TEMPLATE_NAMES.join('|')})"
     if (branch = __FILE__[%r{kickstart/(.+)/#{template_pattern}\.rb}, 1])
       Dir.chdir(tempdir) { git checkout: branch }
     end
@@ -51,7 +53,7 @@ TEMPLATE_METADATA = {
   name: TEMPLATE_NAME,
   description: "Rails app with Importmap and Tailwind CSS for modern frontend development",
   features: %w[postgresql devcontainer rspec rubocop uuid i18n tailwind importmap turbo stimulus kamal solid_queue
-    solid_cache solid_cable],
+               solid_cache solid_cable],
   rails_version: RAILS_REQUIREMENT,
   ruby_version: RUBY_REQUIREMENT
 }.freeze

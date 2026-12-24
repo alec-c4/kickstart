@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # Configure custom error pages for Inertia templates
 # Note: Files from inertia_shared need to be copied explicitly due to source_paths priority
 
@@ -18,7 +20,8 @@ end
 # Configure development environment to optionally use custom error pages
 gsub_file "config/environments/development.rb",
           /config\.consider_all_requests_local\s*=\s*.+$/,
-          'config.consider_all_requests_local = !Rails.root.join("tmp/errors-dev.txt").exist? # Toggle with: rails dev:errors'
+          'config.consider_all_requests_local = !Rails.root.join("tmp/errors-dev.txt").exist? ' \
+          "# Toggle with: rails dev:errors"
 
 # Create rake task to toggle error pages in development
 create_file "lib/tasks/dev.rake", <<~RUBY
