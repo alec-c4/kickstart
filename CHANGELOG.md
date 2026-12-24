@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Generated apps use `image_processing` 2.3 with an explicit `ruby-vips` (1.x had unfixed security issues; 2.x no longer depends on a processor), and leave `marcel` and `shoulda-matchers` unpinned so Bundler picks the newest compatible releases; the unused `shoulda-context` release candidate is dropped
 - Generated apps install `standard` 1.57 or newer from RubyGems instead of the GitHub `main` branch; the floor keeps Bundler from resolving RuboCop plugin constraints by falling back to an old `standard`
 - Generated apps' inactive issue workflow uses `actions/stale` v11, pinned to its commit SHA
+- Generated `mise.toml` pins Ruby to the version in `.ruby-version` and Node to the current LTS instead of `latest`, matching CI
 
 ### Fixed
 
