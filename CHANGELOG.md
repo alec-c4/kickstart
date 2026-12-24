@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Extracted the per-entrypoint "SHARED CODE" block (version requirements, `assert_minimum_*`, `gemfile_requirement`, `set_variant_source_path`, `show_post_install_message`) into `src/shared/bootstrap.rb`, loaded via `apply` — one source of truth instead of seven copies that had drifted apart. Each entrypoint keeps only `add_template_repository_to_source_path` (it is `__FILE__`-bound)
 - Inertia templates require `inertia_rails` 3.22 or newer, whose installer adds the TypeScript checkers (`vue-tsc`, `svelte-check`) to `devDependencies`; the template no longer adds them itself
 - Generated apps use `image_processing` 2.3 with an explicit `ruby-vips` (1.x had unfixed security issues; 2.x no longer depends on a processor), and leave `marcel` and `shoulda-matchers` unpinned so Bundler picks the newest compatible releases; the unused `shoulda-context` release candidate is dropped
+- Generated apps install `standard` 1.57 or newer from RubyGems instead of the GitHub `main` branch; the floor keeps Bundler from resolving RuboCop plugin constraints by falling back to an old `standard`
 
 ### Fixed
 
