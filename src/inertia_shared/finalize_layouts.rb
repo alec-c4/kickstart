@@ -110,12 +110,19 @@ if File.exist?("package.json")
 end
 
 # Fix tsconfig.node.json: add node types. Composite projects (React, Svelte) are used as project
-# references and must be able to emit, so their "noEmit": true is replaced. Vue's is not composite
-# and needs noEmit for allowImportingTsExtensions, so it is kept.
+# references and must be able to emit, so their "noEmit": true is replaced and the output goes to
+# node_modules/.tmp instead of the app root. Vue's is not composite and needs noEmit for
+# allowImportingTsExtensions, so it is kept.
 if File.exist?("tsconfig.node.json")
   node_types = '"types": ["node"]'
   composite = File.read("tsconfig.node.json").include?('"composite": true')
-  gsub_file "tsconfig.node.json", '"noEmit": true', composite ? node_types : %("noEmit": true,\n    #{node_types})
+  replacement =
+    if composite
+      %(#{node_types},\n    "outDir": "./node_modules/.tmp/tsconfig.node")
+    else
+      %("noEmit": true,\n    #{node_types})
+    end
+  gsub_file "tsconfig.node.json", '"noEmit": true', replacement
   say "✓ Added node types to tsconfig.node.json", :green
 end
 
