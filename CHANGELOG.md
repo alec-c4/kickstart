@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed the generated `spec/i18n_spec.rb` failing in Inertia templates — the locale files are now normalized
 - Fixed `inertia_vue` failing to build — the frontend now uses `i18next-vue`, which `inertia_i18n` installs, instead of the missing `vue-i18n`; theme option keys are detected by the translation health check
 - Fixed `yarn check` errors in `inertia_react` and `inertia_vue`, and React/Svelte type checks writing `vite.config.mjs` and `vite.config.d.mts` to the app root
+- Fixed `esbuild_tailwind` apps generated on machines with Bun installed: cssbundling-rails added Tailwind with Bun, leaving `bun.lock`, a `bunx` build script and a stale `yarn.lock`; the template now switches them back to Yarn
 - Repository template scripts pass RuboCop
 
 ## [1.7.1] - 2026-05-30

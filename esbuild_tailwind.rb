@@ -63,6 +63,7 @@ apply "src/shared/yarnconfig.rb"
 apply "src/shared/packages.rb"
 
 after_bundle do
+  apply "src/esbuild_tailwind/use_yarn.rb"
   apply "src/shared/init_generators.rb"
   apply "src/shared/init_db_cli.rb"
   apply "src/shared/solid_queue_setup.rb"
