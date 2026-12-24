@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Generated apps run RSpec, including the Playwright e2e specs, in a `test` job of `.github/workflows/ci.yml` (Rails generates none with `--skip-test`)
 - Generated apps enable Dependabot auto-merge for patch and minor updates (`.github/workflows/dependabot-automerge.yml`) and get a `CI` job in `.github/workflows/ci.yml` that waits for every generated CI job, to use as the single required status check
 - Repository CI runs RuboCop on the template scripts, with the version locked in `Gemfile.lock` and updated by Dependabot
+- Repository CI lints its own workflows and the ones copied into generated apps with actionlint
 - `RUBY_REQUIREMENT` (`>= 3.2.0`) declared alongside `RAILS_REQUIREMENT`, enforced by a new `assert_minimum_ruby_version` check; exposed as `TEMPLATE_METADATA[:ruby_version]`
 
 ### Changed

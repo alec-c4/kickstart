@@ -26,6 +26,11 @@ jobs:
         run: bash -n install.sh
       - name: Check workflow and Dependabot YAML
         run: ruby -ryaml -e 'ARGV.each { |path| YAML.parse_file(path) }' .github/dependabot.yml .github/workflows/*.yml
+      - name: Lint workflows, including the ones copied into generated apps
+        run: >-
+          docker run --rm -v "$PWD:/repo" -w /repo
+          rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+          -color .github/workflows/*.yml variants/shared/.github/workflows/*.yml
 
   lint:
     name: RuboCop
