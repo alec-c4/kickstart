@@ -2,6 +2,7 @@
 
 copy_file "app/controllers/errors_controller.rb", force: true
 directory "app/views/errors", force: true
+copy_file "spec/views/errors_spec.rb", force: true
 copy_file "config/routes/errors.rb", force: true
 
 inject_into_file "config/application.rb", after: "config.generators.system_tests = nil\n" do

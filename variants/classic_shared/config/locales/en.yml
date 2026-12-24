@@ -1,0 +1,31 @@
+---
+en:
+  errors:
+    go_home: Go back home
+    internal_server_error:
+      message: Something went wrong on our end. We're working on fixing it.
+      title: Internal server error
+    not_found:
+      message: Sorry, we couldn't find the page you're looking for.
+      title: Page not found
+    unacceptable:
+      message: The requested resource is not available in the requested format.
+      title: Not acceptable
+    unprocessable:
+      message: The change you wanted was rejected.
+      title: Unprocessable entity
+  landing:
+    about:
+      hint: Find me in %{path}
+      title: About us
+    home:
+      rails_guides: Rails Guides
+      tagline: Built with Rails, %{stack}, and Tailwind CSS
+      tailwind_docs: Tailwind CSS Docs
+  pages:
+    privacy:
+      hint: Find me in %{path}
+      title: Privacy policy
+    terms:
+      hint: Find me in %{path}
+      title: Terms of service
