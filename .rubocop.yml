@@ -4,6 +4,8 @@ AllCops:
   Exclude:
     # Copied into generated apps and linted there by each app's own config.
     - variants/**/*
+    # Gems installed by bundler in CI; this list replaces RuboCop's default exclusions.
+    - vendor/**/*
 
 Style/StringLiterals:
   Enabled: true
