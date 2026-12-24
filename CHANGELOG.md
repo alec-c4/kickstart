@@ -16,6 +16,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Extracted the per-entrypoint "SHARED CODE" block (version requirements, `assert_minimum_*`, `gemfile_requirement`, `set_variant_source_path`, `show_post_install_message`) into `src/shared/bootstrap.rb`, loaded via `apply` — one source of truth instead of seven copies that had drifted apart. Each entrypoint keeps only `add_template_repository_to_source_path` (it is `__FILE__`-bound)
 
+### Fixed
+
+- Fixed `importmap_tailwind` and `esbuild_tailwind` installation failing on ViewComponent 4 — the preview layout is now set with `previews.default_layout`; `rails zeitwerk:check` also covers `spec/components/previews`
+- Fixed `vite_tailwind` installation failing when Vite was released less than a day ago — `vite install` now uses Yarn, which applies its minimal package age instead of adding a version npm picked
+- Fixed `mise` reporting the generated `mise.toml` as untrusted during installation
+- Fixed the generated `spec/i18n_spec.rb` failing in Inertia templates — the locale files are now normalized
+- Fixed `inertia_vue` failing to build — the frontend now uses `i18next-vue`, which `inertia_i18n` installs, instead of the missing `vue-i18n`; theme option keys are detected by the translation health check
+- Fixed `yarn check` errors in `inertia_react` and `inertia_vue`, and React/Svelte type checks writing `vite.config.mjs` and `vite.config.d.mts` to the app root
+- Repository template scripts pass RuboCop
+
 ## [1.7.1] - 2026-05-30
 
 ### Added
