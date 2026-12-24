@@ -25,7 +25,7 @@
           class="w-full px-4 py-2 text-left text-sm hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center justify-between"
         >
           <span class="text-black dark:text-white">{{
-            t(themeConfig.label)
+            t(themeConfig.key)
           }}</span>
           <span v-if="theme === themeConfig.value" class="text-green-500"
             >✓</span
@@ -38,7 +38,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted, watch } from "vue";
-import { useI18n } from "vue-i18n";
+import { useTranslation } from "i18next-vue";
 
 type Theme = "light" | "dark" | "system";
 
@@ -50,16 +50,16 @@ withDefaults(defineProps<Props>(), {
   withBorder: false,
 });
 
-const { t } = useI18n();
+const { t } = useTranslation();
 const STORAGE_KEY = "theme-preference";
 
 const isOpen = ref(false);
 const theme = ref<Theme>("system");
 
-const themes: Array<{ value: Theme; label: string }> = [
-  { value: "light", label: "theme.light" },
-  { value: "dark", label: "theme.dark" },
-  { value: "system", label: "theme.system" },
+const themes: Array<{ value: Theme; key: string }> = [
+  { value: "light", key: "theme.light" },
+  { value: "dark", key: "theme.dark" },
+  { value: "system", key: "theme.system" },
 ];
 
 function getIcon(iconTheme: Theme): string {

@@ -1,5 +1,6 @@
 import { createApp, h, type DefineComponent } from 'vue';
 import { createInertiaApp } from '@inertiajs/vue3';
+import I18NextVue from 'i18next-vue';
 import { i18n } from '@/lib/i18n';
 
 createInertiaApp({
@@ -18,7 +19,7 @@ createInertiaApp({
   setup({ el, App, props, plugin }) {
     createApp({ render: () => h(App, props) })
       .use(plugin)
-      .use(i18n)
+      .use(I18NextVue, { i18next: i18n })
       .mount(el);
   },
 

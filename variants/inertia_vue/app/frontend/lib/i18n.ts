@@ -1,4 +1,4 @@
-import { createI18n } from 'vue-i18n';
+import i18next from 'i18next';
 import enTranslations from '@/locales/en.json';
 import ruTranslations from '@/locales/ru.json';
 
@@ -20,25 +20,29 @@ function setCookie(name: string, value: string, days = 365): void {
 }
 
 // Create i18n instance
-export const i18n = createI18n({
-  legacy: false,
-  locale: getCookie('locale') || DEFAULT_LOCALE,
-  fallbackLocale: DEFAULT_LOCALE,
-  messages: {
-    en: enTranslations,
-    ru: ruTranslations
+export const i18n = i18next.createInstance();
+
+i18n.init({
+  resources: {
+    en: { translation: enTranslations },
+    ru: { translation: ruTranslations }
+  },
+  lng: getCookie('locale') || DEFAULT_LOCALE,
+  fallbackLng: DEFAULT_LOCALE,
+  interpolation: {
+    escapeValue: false
   }
 });
 
 export function setLocale(locale: Locale): void {
   if (AVAILABLE_LOCALES.includes(locale)) {
-    i18n.global.locale.value = locale;
+    i18n.changeLanguage(locale);
     setCookie('locale', locale);
   }
 }
 
 export function getLocale(): Locale {
-  return i18n.global.locale.value as Locale;
+  return (i18n.language as Locale) || DEFAULT_LOCALE;
 }
 
 export function syncLocaleFromProps(propsLocale?: string): void {
