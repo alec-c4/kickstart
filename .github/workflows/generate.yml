@@ -2,8 +2,16 @@ name: Generate apps
 
 # Generates an app from every template with the latest Rails, gems and npm packages,
 # then runs the checks a new app must pass on its first run. Upstream releases break
-# templates without any change here, so this runs on a schedule as well as on demand.
+# templates without any change here, so this runs on a schedule as well as on demand
+# and on pull requests that change the templates.
 on:
+  pull_request:
+    paths:
+      - "*.rb"
+      - "src/**"
+      - "variants/**"
+      - "install.sh"
+      - ".github/workflows/generate.yml"
   schedule:
     - cron: "0 4 * * 1"
   workflow_dispatch:
