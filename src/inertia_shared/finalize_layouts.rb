@@ -8,10 +8,6 @@ say "Finalizing Inertia layouts..."
 # Copy our final application layout (with proper Inertia and Vite tags)
 copy_file "app/views/layouts/application.html.erb", force: true
 
-# Copy Tailwind config with dark mode support
-copy_file "tailwind.config.js", force: true
-say "✓ Copied Tailwind config with dark mode support", :green
-
 # Copy backend locale files
 copy_file "config/locales/en.yml", force: true
 copy_file "config/locales/ru.yml", force: true
