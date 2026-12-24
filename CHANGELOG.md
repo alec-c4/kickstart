@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Extracted the per-entrypoint "SHARED CODE" block (version requirements, `assert_minimum_*`, `gemfile_requirement`, `set_variant_source_path`, `show_post_install_message`) into `src/shared/bootstrap.rb`, loaded via `apply` — one source of truth instead of seven copies that had drifted apart. Each entrypoint keeps only `add_template_repository_to_source_path` (it is `__FILE__`-bound)
+- Inertia templates require `inertia_rails` 3.22 or newer, whose installer adds the TypeScript checkers (`vue-tsc`, `svelte-check`) to `devDependencies`; the template no longer adds them itself
 
 ### Fixed
 

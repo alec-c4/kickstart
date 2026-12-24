@@ -58,27 +58,6 @@ end
 # This provides type definitions for path, __dirname, etc.
 run "yarn add -D @types/node"
 
-# Install framework-specific type checker referenced by the "check" script in package.json.
-# Guard against double-install: inertia:install --typescript puts packages_ts into regular
-# dependencies instead of devDependencies (upstream bug, fixed in inertia-rails PR #376).
-# Until that PR is merged, skip if already present anywhere in package.json.
-# TODO: after inertia-rails PR #376 is merged, remove these guards and the entire case block —
-# inertia:install --typescript will install svelte-check/vue-tsc into devDependencies directly.
-case TEMPLATE_NAME
-when "inertia_svelte"
-  if File.exist?("package.json")
-    pkg = JSON.parse(File.read("package.json"))
-    unless pkg.dig("devDependencies", "svelte-check") || pkg.dig("dependencies", "svelte-check")
-      run "yarn add -D svelte-check"
-    end
-  end
-when "inertia_vue"
-  if File.exist?("package.json")
-    pkg = JSON.parse(File.read("package.json"))
-    run "yarn add -D vue-tsc" unless pkg.dig("devDependencies", "vue-tsc") || pkg.dig("dependencies", "vue-tsc")
-  end
-end
-
 # Set package.json type to module for ES modules support
 # Svelte generator doesn't add these fields, so we add them after yarn install
 if File.exist?("package.json")

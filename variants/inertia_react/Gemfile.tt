@@ -15,7 +15,7 @@ gem "mission_control-jobs"
 
 ### Frontend
 gem "propshaft"
-gem "inertia_rails", "~> 3.0"
+gem "inertia_rails", "~> 3.22"
 gem "vite_rails", "~> 3.0"
 
 ### Encryption and Security
