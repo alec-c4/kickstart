@@ -109,11 +109,14 @@ if File.exist?("package.json")
   end
 end
 
-# Fix tsconfig.node.json: remove "noEmit": true (conflicts with "composite": true when used
-# as a project reference — composite projects must be able to emit) and add node types.
+# Fix tsconfig.node.json: add node types. Composite projects (React, Svelte) are used as project
+# references and must be able to emit, so their "noEmit": true is replaced. Vue's is not composite
+# and needs noEmit for allowImportingTsExtensions, so it is kept.
 if File.exist?("tsconfig.node.json")
-  gsub_file "tsconfig.node.json", '"noEmit": true', '"types": ["node"]'
-  say "✓ Fixed tsconfig.node.json (replaced noEmit with node types)", :green
+  node_types = '"types": ["node"]'
+  composite = File.read("tsconfig.node.json").include?('"composite": true')
+  gsub_file "tsconfig.node.json", '"noEmit": true', composite ? node_types : %("noEmit": true,\n    #{node_types})
+  say "✓ Added node types to tsconfig.node.json", :green
 end
 
 # Update vite.config to add resolve.alias for runtime resolution
