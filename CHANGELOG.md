@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Generated apps install `standard` 1.57 or newer from RubyGems instead of the GitHub `main` branch; the floor keeps Bundler from resolving RuboCop plugin constraints by falling back to an old `standard`
 - Generated apps' inactive issue workflow uses `actions/stale` v11, pinned to its commit SHA
 - Generated `mise.toml` pins Ruby to the version in `.ruby-version` and Node to the current LTS instead of `latest`, matching CI
+- Generated Lefthook pre-commit hook runs RuboCop only on staged Ruby files and stages its fixes; RSpec moved to pre-push
 
 ### Fixed
 
