@@ -65,7 +65,7 @@ group :development, :test do
   gem "bundler-audit"
 
   # linters
-  gem "standard", require: false, github: "standardrb/standard"
+  gem "standard", "~> 1.57", require: false
   gem "rubocop-rails", require: false
   gem "rubocop-rspec", require: false
   gem "rubocop-performance", require: false
