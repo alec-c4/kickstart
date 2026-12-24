@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # Update application.css to support dark mode in Tailwind v4
 application_css_path = "app/frontend/entrypoints/application.css"
 

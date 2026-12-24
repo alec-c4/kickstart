@@ -40,7 +40,10 @@ if tsconfig_file
     content.sub!(/^([ \t]*)("paths":\s*\{[^}]*\})/m) do
       indent = Regexp.last_match(1)
       inner = "#{indent}  "
-      "#{indent}\"paths\": {\n#{inner}\"@/*\": [\"./app/frontend/*\"],\n#{inner}\"~/*\": [\"./app/frontend/*\"]\n#{indent}}"
+      "#{indent}\"paths\": {\n" \
+        "#{inner}\"@/*\": [\"./app/frontend/*\"],\n" \
+        "#{inner}\"~/*\": [\"./app/frontend/*\"]\n" \
+        "#{indent}}"
     end
     File.write(tsconfig_path, content)
     say "✓ Set @/* and ~/* path mapping in #{tsconfig_file}", :green

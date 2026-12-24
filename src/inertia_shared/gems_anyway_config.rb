@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 generate "anyway:install --configs-path=config/settings", force: true
 generate "anyway:config main app_name base_url --yml", force: true
 generate "anyway:config mailer email_from --yml", force: true

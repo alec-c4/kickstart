@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 generate "rspec:install"
 
 # Copy only common spec files (not spec/components and spec/requests)

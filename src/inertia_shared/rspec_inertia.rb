@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # Configure RSpec for Inertia Rails testing
 # Inject the inertia_rails/rspec require into rails_helper.rb
 

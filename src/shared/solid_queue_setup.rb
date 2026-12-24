@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # Replace default database.yml with multi-database configuration
 template "config/database.yml.tt", "config/database.yml", force: true
 

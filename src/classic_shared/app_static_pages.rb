@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 copy_file "app/controllers/pages_controller.rb", force: true
 copy_file "app/controllers/landing_controller.rb", force: true
 

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 empty_directory "config/routes"
 
 copy_file "config/routes/dev.rb", force: true

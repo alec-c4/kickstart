@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # Create staging environment based on production
 run "cp config/environments/production.rb config/environments/staging.rb"
 

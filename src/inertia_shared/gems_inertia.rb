@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # Determine framework from template name
 framework = case TEMPLATE_NAME
             when "inertia_react" then "react"
@@ -17,7 +19,8 @@ framework = case TEMPLATE_NAME
 # --vite - Use Vite for bundling
 # --no-example-page - Skip creating example page (we'll create our own)
 # --force - Force overwrite bin/dev and other files
-rails_command "generate inertia:install --framework=#{framework} --typescript --no-interactive --tailwind --vite --no-example-page --force"
+rails_command "generate inertia:install --framework=#{framework} --typescript --no-interactive " \
+              "--tailwind --vite --no-example-page --force"
 
 # Fix bin/vite creation - vite_ruby's install command uses deprecated bundler --path flag
 # Create the binstub manually using modern bundler syntax

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 copy_file "config/settings/aws_config.rb", force: true
 copy_file "config/aws.yml", force: true
 
