@@ -3,14 +3,14 @@
     <div>
       <h1 class="text-9xl font-extrabold text-gray-900">422</h1>
       <h2 class="mt-6 text-3xl font-bold text-gray-900">
-        Unprocessable entity
+        <%= t(".title") %>
       </h2>
       <p class="mt-2 text-sm text-gray-600">
-        The change you wanted was rejected.
+        <%= t(".message") %>
       </p>
     </div>
     <div class="mt-8">
-      <%= link_to "Go back home", root_path, class: "inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" %>
+      <%= link_to t("errors.go_home"), root_path, class: "inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" %>
     </div>
   </div>
 </div>

@@ -1,0 +1,31 @@
+---
+ru:
+  errors:
+    go_home: Вернуться на главную
+    internal_server_error:
+      message: Что-то пошло не так на нашей стороне. Мы уже работаем над исправлением.
+      title: Внутренняя ошибка сервера
+    not_found:
+      message: Извините, мы не нашли страницу, которую вы ищете.
+      title: Страница не найдена
+    unacceptable:
+      message: Запрошенный ресурс недоступен в запрошенном формате.
+      title: Неприемлемый формат
+    unprocessable:
+      message: Запрошенное изменение было отклонено.
+      title: Невозможно обработать запрос
+  landing:
+    about:
+      hint: Этот текст находится в %{path}
+      title: О нас
+    home:
+      rails_guides: Руководства Rails
+      tagline: Создано на Rails, %{stack} и Tailwind CSS
+      tailwind_docs: Документация Tailwind CSS
+  pages:
+    privacy:
+      hint: Этот текст находится в %{path}
+      title: Политика конфиденциальности
+    terms:
+      hint: Этот текст находится в %{path}
+      title: Условия использования
