@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Generated apps' inactive issue workflow uses `actions/stale` v11, pinned to its commit SHA
 - Generated `mise.toml` pins Ruby to the version in `.ruby-version` and Node to the current LTS instead of `latest`, matching CI
 - Generated Lefthook pre-commit hook runs RuboCop only on staged Ruby files and stages its fixes; RSpec moved to pre-push
+- Inertia templates no longer add `tailwind.config.js`, which Tailwind CSS v4 never loaded; class-based dark mode is declared with `@custom-variant` in `application.css`, as the Tailwind docs recommend
 
 ### Fixed
 
