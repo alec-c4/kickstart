@@ -1,0 +1,103 @@
+name: Generate apps
+
+# Generates an app from every template with the latest Rails, gems and npm packages,
+# then runs the checks a new app must pass on its first run. Upstream releases break
+# templates without any change here, so this runs on a schedule as well as on demand.
+on:
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    name: ${{ matrix.template }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # Flags mirror TEMPLATE_FLAGS in install.sh.
+        include:
+          - template: importmap_tailwind
+            flags: --css=tailwind
+          - template: esbuild_tailwind
+            flags: --css=tailwind --javascript=esbuild
+          - template: vite_tailwind
+            flags: --skip-javascript
+          - template: inertia_svelte
+            flags: --skip-javascript
+          - template: inertia_react
+            flags: --skip-javascript
+          - template: inertia_vue
+            flags: --skip-javascript
+          - template: api
+            flags: --api
+    services:
+      postgres:
+        image: postgres
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DB_HOST: localhost
+      TEMPLATE: ${{ matrix.template }}
+      FLAGS: ${{ matrix.flags }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        with:
+          ruby-version: ruby
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: lts/*
+      - name: Prepare the generator
+        run: |
+          npm install --global corepack && corepack enable
+          gem install rails --no-document
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Generate the app
+        working-directory: ${{ runner.temp }}
+        run: |
+          # shellcheck disable=SC2086 # FLAGS holds several options
+          rails new app -m "$GITHUB_WORKSPACE/$TEMPLATE.rb" --no-rc --skip-test --skip-system-test \
+            --database=postgresql --devcontainer $FLAGS
+      - name: Check the app
+        working-directory: ${{ runner.temp }}/app
+        run: |
+          bundle exec rubocop
+          bin/rails zeitwerk:check
+          bundle exec brakeman --no-pager --quiet
+          if grep -q erb_lint Gemfile; then bundle exec erb_lint --lint-all; fi
+          if grep -q '"check"' package.json 2>/dev/null; then yarn check; fi
+      - name: Run the app's specs
+        working-directory: ${{ runner.temp }}/app
+        env:
+          RAILS_ENV: test
+        run: |
+          if [ -f spec/e2e_helper.rb ]; then npx --yes playwright install --with-deps chromium; fi
+          bin/rails db:prepare
+          bundle exec rspec
+      - name: Require a clean working tree
+        working-directory: ${{ runner.temp }}/app
+        # db:prepare writes db/schema.rb, which the generated initial commit does not contain.
+        run: |
+          changes=$(git status --porcelain | grep -v '^?? db/schema.rb$' || true)
+          if [ -n "$changes" ]; then echo "$changes"; exit 1; fi
+      - name: Lint the app's workflows
+        working-directory: ${{ runner.temp }}/app
+        run: >-
+          docker run --rm -v "$PWD:/repo" -w /repo
+          rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+          -color
