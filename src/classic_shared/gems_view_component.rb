@@ -2,9 +2,13 @@
 
 initializer "view_component.rb", <<-CODE
   Rails.application.config.view_component.previews.paths << Rails.root.join("spec/components/previews").to_s
-  Rails.application.config.view_component.default_preview_layout = "component_preview"
+  Rails.application.config.view_component.previews.default_layout = "component_preview"
   Rails.application.config.view_component.generate.sidecar = true
 CODE
+
+# ViewComponent autoloads previews in development; listing them for eager loading
+# lets `rails zeitwerk:check` verify them too (development never eager loads).
+environment 'config.eager_load_paths << Rails.root.join("spec/components/previews").to_s', env: "development"
 
 # Create or overwrite inflections.rb initializer
 inflections_file = "config/initializers/inflections.rb"
