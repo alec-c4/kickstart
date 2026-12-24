@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-25
+
 ### Added
 
 - Generated apps run RSpec, including the Playwright e2e specs, in a `test` job of `.github/workflows/ci.yml` (Rails generates none with `--skip-test`)
@@ -360,7 +362,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Esbuild/Tailwind template
 - Shell-script to create rails app with pre-configured options
 
-[Unreleased]: https://github.com/alec-c4/kickstart/compare/v1.7.0...master
+[Unreleased]: https://github.com/alec-c4/kickstart/compare/v1.8.0...master
+[1.8.0]: https://github.com/alec-c4/kickstart/compare/v1.7.1...v1.8.0
+[1.7.1]: https://github.com/alec-c4/kickstart/compare/v1.7.0...v1.7.1
 [1.7.0]: https://github.com/alec-c4/kickstart/compare/v1.6.6...v1.7.0
 [1.6.6]: https://github.com/alec-c4/kickstart/compare/v1.6.5...v1.6.6
 [1.6.5]: https://github.com/alec-c4/kickstart/compare/v1.6.4...v1.6.5
