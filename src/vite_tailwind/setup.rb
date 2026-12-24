@@ -14,7 +14,7 @@ if File.exist?("package.json")
 end
 
 # Install vite_rails: creates bin/vite, config/vite.json, vite.config.ts, Procfile.dev entry
-run "bundle exec vite install"
+run "bundle exec vite install --package-manager=yarn"
 
 # Patch the generated vite.config.ts in place — add Tailwind CSS v4 plugin
 inject_into_file "vite.config.ts", after: "import RubyPlugin from 'vite-plugin-ruby'\n" do
